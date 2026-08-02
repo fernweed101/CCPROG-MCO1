@@ -8,6 +8,14 @@ import java.util.List;
 public class CustomizableProduct extends Item {
     private ArrayList<Item> ingredients;
 
+    /**
+     * Initializes a customized product with a dynamic name.
+     *
+     * Sets default price and calories to 0 since they are dynamically calculated later.
+     *
+     * @param name The final custom name of the finished dish/product
+     */
+
     public CustomizableProduct(String name) {
         // Initializes base Item with 0 default price & calories (calculated dynamically below)
         super(name, 0.0, 0, true, "Assembling " + name + "...");
@@ -15,21 +23,37 @@ public class CustomizableProduct extends Item {
     }
 
     /**
-     * Adds an ingredient instance to this custom order.
+     * Adds an ingredient instance to this custom order list.
+     *
+     * Appends an existing Item object into the composite structure.
+     *
+     * @param ingredient The specific item/ingredient to append
      */
+
     public void addIngredient(Item ingredient) {
         if (ingredient != null) {
             this.ingredients.add(ingredient);
         }
     }
 
+    /**
+     * Retrieves the internal list of collected ingredients.
+     *
+     * @return An ArrayList containing all added Item ingredients
+     */
+
     public ArrayList<Item> getIngredients() {
         return this.ingredients;
     }
 
     /**
-     * OVERRIDE: Dynamically sums up calories of all chosen ingredients.
+     * Dynamically calculates total calories.
+     *
+     * Overrides the base Item method to sum up the calories of all chosen ingredients.
+     *
+     * @return The double representation of total combined calories
      */
+
     @Override
     public double getCalories() {
         double totalCalories = 0;
@@ -40,8 +64,13 @@ public class CustomizableProduct extends Item {
     }
 
     /**
-     * OVERRIDE: Dynamically calculates the total price based on selected ingredients.
+     * Dynamically calculates total price.
+     *
+     * Overrides the base Item method to sum up the cost of all selected ingredients.
+     *
+     * @return The integer total cost in Php
      */
+
     @Override
     public int getPrice() {
         int totalPrice = 0;
@@ -52,9 +81,13 @@ public class CustomizableProduct extends Item {
     }
 
     /**
-     * Generates the step-by-step preparation sequence for your groupmate's GUI display.
-     * @return List of prep messages to simulate machine assembly.
+     * Generates the step-by-step preparation sequence.
+     *
+     * Collects and organizes the preparation messages of all constituent ingredients for a GUI.
+     *
+     * @return A List of strings simulating the machine's assembly process
      */
+    
     public List<String> getPreparationSteps() {
         List<String> steps = new ArrayList<>();
         for (Item ing : ingredients) {

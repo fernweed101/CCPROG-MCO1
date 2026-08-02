@@ -2,6 +2,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
+/**
+ * Represents the standard vending machine.
+ * 
+ * Manages item slots, cash vaults, user payments, and single-item transactions.
+ */
+
 public class RegularVendo {
     private ItemSlot[] slots;
     private int totalCash;
@@ -9,7 +15,16 @@ public class RegularVendo {
     private ArrayList<Integer> cash; 
     private ArrayList<Integer> customerDenominations; 
 
-    //Constructor for RegularVendo
+    /**
+     * Constructor for RegularVendo.
+     *
+     * Initializes the machine's arrays and creates a specific number of item slots 
+     * based on user input, defaulting to a minimum of 8.
+     *
+     * @param slots The total amount of physical slots to initialize
+     * @param slotCapacity The maximum capacity per slot
+     */
+
     public RegularVendo(int slots, int slotCapacity) {
         this.totalCash = 0;
         this.cash = new ArrayList<>();
@@ -31,20 +46,59 @@ public class RegularVendo {
         System.out.println("Vendo Created with " + this.slots.length + " slots and " + this.slots[0].getSlotCapacity() + " slot capacity");
     }
 
+    /**
+     * Retrieves a copy of the machine's slot array.
+     *
+     * Uses Arrays.copyOf to prevent external mutation of the internal array.
+     *
+     * @return An array containing all initialized ItemSlots
+     */
+
     public ItemSlot[] getItemSlots() { 
         return Arrays.copyOf(slots, slots.length);
     }
+    /**
+     * Retrieves the total earnings currently stored in the machine.
+     *
+     * @return The integer value of total completed sales cash
+     */
+
     public int getTotalCash() { 
         return this.totalCash; 
     }
+
+
+    /**
+     * Retrieves the total cash currently inserted by an active customer.
+     *
+     * @return The integer value of funds available for the current transaction
+     */
+
     public int getTotalCustomerCash() { 
         return this.totalCustomerCash; 
     }
+
+    /**
+     * Modifies the internal vault total of the machine.
+     *
+     * Only applies the new total if the value is non-negative.
+     *
+     * @param total The new cash total to assign to the machine
+     */
+
     public void setTotalCash(int total) { 
         if(total >= 0){
             this.totalCash = total;
         } 
     }
+    /**
+     * Validates and accepts a payment denomination from a customer.
+     *
+     * Adds valid PHP denominations to the temporary customer cash tracker.
+     *
+     * @param value The denomination amount inserted
+     * @return True if the payment is a valid denomination, false otherwise
+     */
 
     //Returns true if payment value is valid
     public boolean recievePayment(int value) {
@@ -65,6 +119,16 @@ public class RegularVendo {
                 return false;
         }
     }
+
+    /**
+     * Calculates and produces change for a transaction.
+     *
+     * Uses a greedy algorithm to sort available machine cash and return the exact change.
+     * If exact change cannot be made, returns null.
+     *
+     * @param totalChange The amount of change required
+     * @return An ArrayList of integers representing the dispensed denominations, or null if it fails
+     */
 
     //Returns an arraylist of denominations for change
     public ArrayList<Integer> produceChange(int totalChange) {
@@ -98,6 +162,15 @@ public class RegularVendo {
         return change; // Could not make exact change
     }
 
+    /**
+     * Locates the internal array index for a given slot ID.
+     *
+     * Ensures the chosen slot is valid, has an item, and is currently in stock.
+     *
+     * @param slotIndex The user-facing slot ID
+     * @return The internal array index, or -1 if invalid or empty
+     */
+
     //returns the index of the slot with wanted item
     public int chooseItem(int slotIndex) {
         int retVal = -1;
@@ -112,7 +185,15 @@ public class RegularVendo {
         return retVal; //Returns index of itemSlot and checks if its empty, -1 if empty or not found
     }
 
-    
+    /**
+     * Dispenses a standard item from a designated slot index.
+     *
+     * Checks funds, verifies change availability, commits cash, and destroys the physical instance.
+     *
+     * @param index The array index of the slot to dispense from
+     * @return True if dispensation and payment were fully successful, false otherwise
+     */
+
     //Returns true if dispense succesful
     public boolean dispenseItem(int index) {
         Item item = slots[index].getItem();
@@ -143,6 +224,13 @@ public class RegularVendo {
         return status;
     }
 
+    /**
+     * Cancels an active purchase and refunds the user's exact inserted cash.
+     *
+     * Clears the temporary customer vault.
+     *
+     * @return An ArrayList of the original denominations inserted by the user
+     */
 
     //Cancels purchase and returns all of customer's cash
     public ArrayList<Integer> cancelPurchase() {
@@ -154,11 +242,27 @@ public class RegularVendo {
         return refund;
     }
 
+
+    /**
+     * Manually adds a single denomination to the machine's internal vault.
+     *
+     * @param value The value of the bill or coin to add
+     */
+
     //For replenishing denomination
     public void addDenomination(int value) {
         this.cash.add(value);
         this.totalCash += value;
     }
+
+    /**
+     * Adds stock to a specific item slot within the machine.
+     *
+     * Finds an existing slot with this item, or locates the first available empty slot.
+     *
+     * @param item The Item template to stock
+     * @param quantity The amount of physical instances to add
+     */
 
     //For stocking of items
     public void addItemStock(Item item, int quantity) {
@@ -184,6 +288,12 @@ public class RegularVendo {
             System.out.println("There are currently no empty slots in the vending machine");
         }
     }
+
+    /**
+     * Displays a text-based visual representation of the machine's inventory.
+     *
+     * Renders an ASCII grid representing the physical glass window and slots.
+     */
 
     //For Display
     public void display() {
@@ -257,8 +367,15 @@ public class RegularVendo {
     }
 
     /**
-     * Helper method to ensure long item names don't break the ASCII layout spacing.
+     * Helper method to format long item strings.
+     *
+     * Ensures long item names don't break the ASCII layout spacing by slicing them.
+     *
+     * @param text The original string text
+     * @param length The maximum allowed string length
+     * @return The truncated string
      */
+    
     private String truncate(String text, int length) {
         if (text != null && text.length() > length) {
             return text.substring(0, length - 2) + "..";

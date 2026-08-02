@@ -6,13 +6,28 @@ import java.util.List;
  */
 public class SpecialVendingMachine extends RegularVendo {
 
+    /**
+     * Constructor for SpecialVendingMachine.
+     *
+     * Delegates base slot generation and initialization to the parent RegularVendo class.
+     *
+     * @param slots The total amount of physical slots to initialize
+     * @param slotCapacity The maximum capacity per slot
+     */
+
     public SpecialVendingMachine(int slots, int slotCapacity) {
         super(slots, slotCapacity);
     }
 
     /**
-     * OVERRIDE: Prevents single-item purchase if item is flagged as non-standalone (ingredient only).
+     * Dispenses a single item, overriding the parent logic to apply ingredient rules.
+     *
+     * Prevents single-item purchase if the specific item is flagged as non-standalone (ingredient only).
+     *
+     * @param index The array index of the slot to dispense from
+     * @return True if dispensation was successful, false if it was blocked or failed
      */
+    
     @Override
     public boolean dispenseItem(int index) {
         ItemSlot slot = getItemSlots()[index];
@@ -28,12 +43,14 @@ public class SpecialVendingMachine extends RegularVendo {
     }
 
     /**
-     * OVERLOAD: Assembles and dispenses a CustomizableProduct.
-     * Validates stock, removes ingredient instances, and commits cash transaction.
+     * Assembles and dispenses a CustomizableProduct.
+     *
+     * Validates stock, removes physical ingredient instances from slots, and commits the cash transaction.
      * 
-     * @param product The requested custom product with ingredients populated.
-     * @return List of preparation step messages if successful, or null if transaction fails.
+     * @param product The requested custom product with ingredients pre-populated
+     * @return List of preparation step string messages if successful, or null if the transaction fails
      */
+
     public List<String> prepareCustomProduct(CustomizableProduct product) {
         if (product == null || product.getIngredients().isEmpty()) {
             System.out.println("No ingredients selected.");
@@ -72,7 +89,13 @@ public class SpecialVendingMachine extends RegularVendo {
 
     /**
      * Helper method to locate slot index holding a given item template.
+     *
+     * Scans the machine's arrays to find where a specific ingredient is stored.
+     *
+     * @param item The target Item to search for
+     * @return The integer slot index where the item is found, or -1 if missing
      */
+    
     private int findSlotIndexByItem(Item item) {
         ItemSlot[] slots = getItemSlots();
         for (int i = 0; i < slots.length; i++) {
